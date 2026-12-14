@@ -165,8 +165,6 @@ body {
   overflow: hidden;
 }
 
-@import "media";
-
 * {
   box-sizing: border-box;
   position: relative;
@@ -367,4 +365,6 @@ video#background {
 #app.night > .backdrop {
   opacity: 0.5;
 }
+
+@import "media";
 </style>

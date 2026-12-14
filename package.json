@@ -5,6 +5,7 @@
   "author": "Steffen Baumgart",
   "scripts": {
     "serve": "vue-cli-service serve",
+    "serve:ws": "node -e \"process.env.NODE_ENV = 'development'; require('./server/index.js')\"",
     "build": "vue-cli-service build ./src/main.js",
     "lint": "vue-cli-service lint",
     "lint-ci": "vue-cli-service lint --no-fix --max-warnings=0"

@@ -1,7 +1,11 @@
 class LiveSession {
   constructor(store) {
-    this._wss = "wss://live.clocktower.online:8080/";
-    // this._wss = "ws://localhost:8081/"; // uncomment if using local server with NODE_ENV=development
+    const wsProtocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+    const defaultUrl =
+      process.env.NODE_ENV === "development"
+        ? `${wsProtocol}//${window.location.host}/live-ws/`
+        : "wss://live.clocktower.online:8080/";
+    this._wss = (process.env.VUE_APP_WS_URL || defaultUrl).replace(/\/*$/, "/");
     this._socket = null;
     this._isSpectator = true;
     this._gamestate = [];

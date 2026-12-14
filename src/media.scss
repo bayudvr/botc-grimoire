@@ -35,28 +35,304 @@
   }
 }
 
-// Small devices (landscape phones, less than 768px)
+// Phone layout
 @media screen and (max-width: 767.98px) {
-  html,
+  html {
+    font-size: 16px;
+  }
+
   body {
-    font-size: 0.9em;
+    font-size: 1rem;
   }
-  .player > .name {
-    top: 0;
+
+  #app {
+    height: 100%;
+    height: 100dvh;
+    display: block;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 60px 12px 16px;
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
   }
-  .player > .menu {
-    bottom: 0;
-    &:before {
-      bottom: 0;
+
+  #app > .backdrop {
+    overflow: hidden;
+  }
+
+  #app > #version {
+    position: static;
+    display: block;
+    margin-top: 12px;
+  }
+
+  #app > .intro {
+    position: relative;
+    width: 100%;
+    max-width: 32rem;
+    margin: auto;
+    flex-direction: column;
+    align-items: center;
+
+    .logo,
+    .redirect {
+      position: static;
     }
+
+    .logo {
+      width: min(32vw, 120px);
+    }
+  }
+
+  #app > .info,
+  #app > #vote {
+    position: relative;
+    width: 100%;
+    height: auto;
+    padding: 10px;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  #app > .info .edition {
+    display: none;
+  }
+
+  #app > #vote {
+    position: sticky;
+    top: 52px;
+    border-radius: 10px;
+    background-color: rgba(0, 0, 0, 0.9);
+
+    &:after,
+    .arrows {
+      display: none;
+    }
+
+    .button-group {
+      flex-wrap: wrap;
+    }
+  }
+
+  #app #townsquare {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: auto;
+    padding: 12px 0 0;
+  }
+
+  #townsquare .circle {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+    gap: 12px 8px;
+    height: auto;
+    align-items: start;
+
+    > li {
+      position: relative;
+      left: auto;
+      width: 100% !important;
+      height: auto;
+      transform: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+
+      > * {
+        transform: none;
+      }
+
+      > .player {
+        width: min(100%, 112px);
+        margin: 0;
+      }
+
+      > .reminder,
+      > .reminder.add {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        margin: 0;
+        top: 0;
+        opacity: 1;
+      }
+
+      > .reminderHoverTarget {
+        display: none;
+      }
+    }
+
+    .player > .name {
+      top: 0;
+      right: auto;
+      width: 100%;
+      min-height: 40px;
+      align-items: center;
+      font-size: 1rem;
+
+      .pronouns {
+        left: 0;
+        right: 0;
+        bottom: 100%;
+        white-space: normal;
+
+        &:before {
+          display: none;
+        }
+      }
+    }
+
+    .player > .menu {
+      position: relative;
+      inset: auto;
+      width: 100%;
+      margin: 4px 0 0;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      background: rgba(0, 0, 0, 0.85);
+
+      &:before {
+        display: none;
+      }
+
+      li {
+        min-height: 40px;
+        padding: 4px 0;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      svg {
+        flex-shrink: 0;
+      }
+    }
+
+    .player .ability,
+    .player .night-order span {
+      left: 0;
+      right: 0;
+      top: 100%;
+      width: 100%;
+      padding: 6px;
+      overflow-wrap: anywhere;
+
+      &:before,
+      &:after {
+        display: none;
+      }
+    }
+  }
+
+  #townsquare.public .circle > li > .reminder {
+    display: none;
+  }
+
+  #app #townsquare > .bluffs,
+  #app #townsquare > .fabled {
+    position: relative;
+    inset: auto;
+    max-width: 100%;
+    align-self: stretch;
+    padding: 4px;
+
+    h3 {
+      max-width: none;
+    }
+
+    ul {
+      flex-flow: row wrap;
+      gap: 4px;
+
+      li {
+        width: min(17vw, 74px);
+        height: min(17vw, 74px);
+      }
+    }
+
+    &.closed ul {
+      display: none;
+    }
+  }
+
+  #app #townsquare.public > .bluffs {
+    display: none;
+  }
+
+  #app > #controls {
+    position: fixed;
+    right: 8px;
+    top: 4px;
+
+    > span {
+      padding: 8px 2px;
+      margin-top: 0;
+    }
+
+    > .menu {
+      width: min(300px, calc(100vw - 16px));
+      transform: none;
+      transition: none;
+
+      &:not(.open) {
+        pointer-events: none;
+
+        > ul {
+          display: none;
+        }
+
+        > svg {
+          pointer-events: auto;
+        }
+      }
+
+      > svg {
+        width: 44px;
+      }
+
+      > ul {
+        max-height: calc(100vh - 60px);
+        max-height: calc(100dvh - 60px);
+        overflow: auto;
+
+        li {
+          min-height: 44px;
+        }
+      }
+    }
+  }
+
+  #app .modal-backdrop .modal {
+    width: calc(100% - 16px);
+    max-width: none;
+    max-height: calc(100% - 16px);
+    padding: 48px 12px 12px;
+    overflow: auto;
+    justify-content: flex-start;
+
+    > .slot {
+      max-height: none;
+      min-width: 0;
+    }
+  }
+
+  #app .modal-backdrop .modal.maximized {
+    width: 100%;
+    max-height: 100%;
+  }
+
+  #app .modal-backdrop input,
+  #app .modal-backdrop textarea {
+    max-width: 100%;
+    font-size: 1rem;
   }
 }
 
-// Old phones
-@media screen and (max-width: 575.98px) {
-  html,
-  body {
-    font-size: 0.8em;
+@media screen and (max-width: 767.98px) and (orientation: landscape) {
+  #app > #vote {
+    position: relative;
   }
 }
 

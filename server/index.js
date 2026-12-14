@@ -29,6 +29,12 @@ const wss = new WebSocket.Server({
     )
 });
 
+if (process.env.NODE_ENV === "development") {
+  wss.on("listening", () => {
+    console.log("WebSocket server listening on ws://localhost:8081/");
+  });
+}
+
 function noop() {}
 
 // calculate latency on heartbeat
